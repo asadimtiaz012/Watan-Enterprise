@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watan Enterprise – Three-Freezer Showcase (1080×1080)</title>
+<style>
+  /* ===== Editable design tokens ===== */
+  :root{
+    --navy-950:#030a1f;
+    --navy-900:#06122e;
+    --navy-800:#0a1c44;
+    --card-top:#13295c;
+    --card-bot:#0a183d;
+    --grey:#c9d3e3;
+    --grey-soft:#8e9bb5;
+    --cyan:#2fc8ff;
+    --white:#fff;
+    --wa:#25d366;
+    --font-display:"Inter Display","Inter","Helvetica Neue",Arial,sans-serif;
+    --font-body:"Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:var(--navy-950)}
+  .ad{
+    position:relative;width:1080px;height:1080px;overflow:hidden;
+    font-family:var(--font-body);color:var(--white);
+    background:
+      radial-gradient(ellipse 700px 380px at 85% -5%, rgba(47,200,255,.16), transparent 70%),
+      radial-gradient(ellipse 900px 500px at 50% 62%, rgba(30,80,180,.28), transparent 72%),
+      linear-gradient(165deg, var(--navy-800) 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+  }
+
+  /* ===== Header (left-aligned editorial) ===== */
+  .kicker{position:absolute;left:56px;top:50px;width:40px;height:4px;border-radius:2px;background:var(--cyan)}
+  .headline{
+    position:absolute;left:54px;top:66px;
+    font:900 86px/0.98 var(--font-display);letter-spacing:-.02em;
+  }
+  .headline em{font-style:normal;color:var(--cyan)}
+  .support{position:absolute;left:56px;top:250px}
+  .support .s1{font:700 25px/1 var(--font-body);letter-spacing:.04em;color:var(--white)}
+  .support .s2{margin-top:12px;font:600 21px/1 var(--font-body);letter-spacing:.16em;color:var(--grey)}
+  .support .s2 b{color:var(--cyan);font-weight:800}
+
+  .logo{position:absolute;right:52px;top:44px;width:132px;height:132px;border-radius:50%;overflow:hidden}
+  .logo img{width:100%;height:100%;display:block;mix-blend-mode:screen} /* black ground blends into navy; artwork unchanged */
+
+  /* ===== Three product cards ===== */
+  .cards{position:absolute;left:56px;right:56px;top:330px;height:430px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{
+    position:relative;border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,var(--card-top) 0%,var(--card-bot) 100%);
+    border:1px solid rgba(160,200,255,.16);
+    box-shadow:0 18px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .card::before{ /* soft spotlight */
+    content:"";position:absolute;left:-20%;right:-20%;top:40px;height:330px;
+    background:radial-gradient(ellipse at 50% 60%, rgba(110,180,255,.22), transparent 65%);
+  }
+  .card .num{
+    position:absolute;left:20px;top:18px;z-index:3;
+    font:800 18px/1 var(--font-body);letter-spacing:.08em;color:var(--cyan);
+    padding:7px 10px;border:1.5px solid rgba(47,200,255,.6);border-radius:8px;
+  }
+  .card .stage{position:absolute;left:12px;right:12px;top:56px;height:290px;display:flex;align-items:flex-end;justify-content:center;z-index:2}
+  .card .stage .wrap{position:relative;display:block}
+  .card .stage img{display:block;position:relative;z-index:2}
+  .card .stage .shadow{position:absolute;left:3%;right:3%;bottom:-9px;height:20px;z-index:1;
+    background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.8) 0%, rgba(0,0,0,.35) 45%, transparent 72%)}
+  .card .plinth{position:absolute;left:0;right:0;top:346px;height:1px;background:linear-gradient(90deg,transparent,rgba(160,210,255,.35),transparent);z-index:1}
+  .card .name{
+    position:absolute;left:0;right:0;bottom:30px;text-align:center;z-index:3;
+    font:700 23px/1.1 var(--font-body);color:var(--white);
+  }
+  /* product sizes (no distortion: width only, height auto) */
+  .img-3door{height:284px;width:auto}
+  .img-chest{width:290px;height:auto}
+  .img-display{width:286px;height:auto}
+
+  /* ===== Value + trust ===== */
+  .value{
+    position:absolute;left:0;right:0;top:786px;text-align:center;
+    font:800 32px/1 var(--font-display);letter-spacing:.06em;color:var(--white);
+  }
+  .value span{color:var(--cyan)}
+  .trust{
+    position:absolute;left:56px;right:56px;top:842px;height:56px;
+    display:flex;align-items:center;justify-content:space-around;
+    border-top:1px solid rgba(201,211,227,.18);border-bottom:1px solid rgba(201,211,227,.18);
+    font:700 20px/1 var(--font-body);letter-spacing:.09em;color:var(--grey);
+  }
+  .trust .item{display:flex;align-items:center;gap:10px}
+  .trust svg{width:22px;height:22px;flex:none}
+
+  /* ===== CTA row ===== */
+  .cta-row{position:absolute;left:56px;right:56px;top:924px;height:72px;display:flex;align-items:center;justify-content:space-between}
+  .cta-lead{font:900 29px/1 var(--font-display);letter-spacing:0;color:var(--white)}
+  .cta{
+    display:flex;align-items:center;gap:12px;height:66px;padding:0 24px 0 18px;border-radius:14px;
+    background:linear-gradient(180deg,#2fdc72,var(--wa) 50%,#1ebe5a);
+    box-shadow:0 8px 22px rgba(37,211,102,.28), inset 0 1px 0 rgba(255,255,255,.35);
+    font:800 21px/1 var(--font-body);letter-spacing:.02em;color:#fff;text-shadow:0 1px 2px rgba(0,60,20,.3);
+  }
+  .cta svg{width:34px;height:34px;flex:none}
+
+  .footer{
+    position:absolute;left:0;right:0;bottom:22px;text-align:center;
+    font:700 16px/1 var(--font-body);letter-spacing:.36em;padding-left:.38em;color:var(--grey-soft);
+  }
+  .footer b{color:var(--white);font-weight:800}
+</style>
+</head>
+<body>
+<div class="ad" id="ad">
+  <div class="kicker"></div>
+  <div class="headline">WHY PAY MORE<br>FOR <em>NEW?</em></div>
+  <div class="support">
+    <div class="s1">GET QUALITY 2ND HAND COMMERCIAL FREEZERS</div>
+    <div class="s2">THREE OPTIONS. <b>BETTER PRICES.</b></div>
+  </div>
+  <div class="logo"><img src="assets/cutouts/watan-logo-emblem.png" alt="Watan Enterprise logo"></div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="num">01</div>
+      <div class="plinth"></div>
+      <div class="stage"><span class="wrap"><img class="img-3door" src="assets/cutouts/3-door-display-freezer.png" alt="3 Door Display Freezer"><span class="shadow"></span></span></div>
+      <div class="name">3 Door Display Freezer</div>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <div class="plinth"></div>
+      <div class="stage"><span class="wrap"><img class="img-chest" src="assets/cutouts/chest-freezer.png" alt="Chest Freezer"><span class="shadow"></span></span></div>
+      <div class="name">Chest Freezer</div>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <div class="plinth"></div>
+      <div class="stage"><span class="wrap"><img class="img-display" src="assets/cutouts/display-freezer.png" alt="Display Freezer"><span class="shadow"></span></span></div>
+      <div class="name">Display Freezer</div>
+    </div>
+  </div>
+
+  <div class="value">QUALITY WITHOUT THE <span>NEW PRICE</span></div>
+
+  <div class="trust">
+    <div class="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#2fc8ff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#2fc8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>FULLY REFURBISHED</div>
+    <div class="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#2fc8ff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#2fc8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>FULLY TESTED</div>
+    <div class="item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="none" stroke="#2fc8ff" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#2fc8ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>WARRANTY AVAILABLE</div>
+  </div>
+
+  <div class="cta-row">
+    <div class="cta-lead">FIND YOUR FREEZER TODAY!</div>
+    <div class="cta">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 4C13 4 4 12.6 4 23.2c0 3.7 1.1 7.2 3.1 10.1L4.5 43.5l10.6-2.7c2.7 1.4 5.7 2.2 8.9 2.2 11 0 20-8.6 20-19.2S35 4 24 4z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M17.6 14.6c.5 0 1 0 1.3.8l1.9 4.4c.2.4.1.9-.2 1.3l-1.5 1.8c-.3.3-.3.8-.1 1.2 1.6 2.8 3.9 4.9 6.8 6.3.4.2.9.1 1.2-.2l1.7-2c.3-.4.8-.5 1.3-.3l4.3 2c.5.2.7.7.7 1.1-.1 1.3-.6 2.6-1.6 3.4-1.4 1.2-3.4 1.4-5.5.7-5.3-1.7-9.6-5.5-12-10.5-1-2.1-1.2-4.4-.1-6 .6-1.1 1.3-1.7 2.1-1.9z" fill="#fff"/>
+      </svg>
+      WHATSAPP US FOR PRICES &amp; DETAILS
+    </div>
+  </div>
+
+  <div class="footer">BY <b>WATAN ENTERPRISE</b></div>
+</div>
+</body>
+</html>
