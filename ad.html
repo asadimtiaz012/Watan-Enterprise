@@ -31,8 +31,8 @@
   .geo{position:absolute;inset:0;pointer-events:none}
   /* floor plane */
   .floor{
-    position:absolute;left:0;right:0;top:770px;height:150px;
-    background:radial-gradient(ellipse 560px 70px at 50% 72px, rgba(120,190,255,.16), transparent 70%);
+    position:absolute;left:0;right:0;top:800px;height:130px;
+    background:radial-gradient(ellipse 600px 60px at 50% 58px, rgba(120,190,255,.16), transparent 70%);
   }
 
   /* ===== Header ===== */
@@ -73,18 +73,27 @@
   .product img{display:block;width:100%;height:auto;position:relative;z-index:2}
   .product .shadow{position:absolute;left:4%;right:4%;bottom:-10px;height:22px;z-index:1;
     background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 45%, transparent 72%)}
-  .p-3door{left:349px;width:382px;top:388px;z-index:1}   /* 945×1053 → 382×426, base y≈814 */
-  .p-chest{left:30px;width:344px;bottom:242px;z-index:3}  /* 1385×713 → 344×177 */
-  .p-display{left:716px;width:330px;bottom:242px;z-index:3} /* 1363×811 → 330×196 */
+  /* All three get roughly the same on-screen area so none dominates (shapes untouched: width only, height auto) */
+  .products{position:absolute;left:0;right:0;bottom:222px;display:flex;justify-content:center;align-items:flex-end;gap:26px}
+  .products .product{position:relative}
+  .p-3door{width:240px}    /* 945×1053 → 240×267 */
+  .p-chest{width:350px}    /* 1385×713 → 350×180 */
+  .p-display{width:330px}  /* 1363×811 → 330×196 */
 
-  .label{
-    position:absolute;top:852px;z-index:4;transform:translateX(-50%);
-    font:700 21px/1 var(--font-body);letter-spacing:.01em;white-space:nowrap;color:var(--white);
+  /* ===== Side trust badges (circles) ===== */
+  .badges{position:absolute;top:418px;display:flex;gap:18px}
+  .badges.left{left:76px}
+  .badges.right{right:76px}
+  .tb{
+    width:146px;height:146px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;
+    background:radial-gradient(circle at 50% 35%, rgba(47,200,255,.16), rgba(8,26,70,.85) 70%);
+    border:2px solid rgba(34,199,255,.7);
+    box-shadow:0 0 0 6px rgba(34,199,255,.08), 0 10px 24px rgba(0,0,0,.3);
+    font:800 16px/1.15 var(--font-body);letter-spacing:.05em;color:#fff;
   }
-  .label::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--cyan);margin:0 auto 9px}
-  .label.l-chest{left:202px}
-  .label.l-3door{left:540px}
-  .label.l-display{left:881px}
+  .tb svg{width:40px;height:40px}
+
 
   /* ===== Value strip ===== */
   .value{
@@ -126,7 +135,7 @@
       <path d="M0 330 L260 590"/><path d="M0 380 L230 610"/><path d="M0 430 L200 630"/>
     </g>
     <!-- horizon line behind products -->
-    <line x1="90" y1="814" x2="990" y2="814" stroke="#7fdcff" stroke-opacity=".18" stroke-width="1"/>
+    <line x1="60" y1="858" x2="1020" y2="858" stroke="#7fdcff" stroke-opacity=".18" stroke-width="1"/>
   </svg>
   <div class="floor"></div>
 
@@ -139,13 +148,29 @@
   </div>
   <div class="subhead">QUALITY 2ND HAND COMMERCIAL FREEZERS</div>
 
-  <div class="product p-3door"><img src="assets/cutouts/3-door-display-freezer.png" alt="3 Door Display Freezer"><div class="shadow"></div></div>
-  <div class="product p-chest"><img src="assets/cutouts/chest-freezer.png" alt="Chest Freezer"><div class="shadow"></div></div>
-  <div class="product p-display"><img src="assets/cutouts/display-freezer.png" alt="Display Freezer"><div class="shadow"></div></div>
+  <div class="products">
+    <div class="product p-chest"><img src="assets/cutouts/chest-freezer.png" alt="Chest Freezer"><div class="shadow"></div></div>
+    <div class="product p-3door"><img src="assets/cutouts/3-door-display-freezer.png" alt="3 Door Display Freezer"><div class="shadow"></div></div>
+    <div class="product p-display"><img src="assets/cutouts/display-freezer.png" alt="Display Freezer"><div class="shadow"></div></div>
+  </div>
 
-  <div class="label l-chest">Chest Freezer</div>
-  <div class="label l-3door">3 Door Display Freezer</div>
-  <div class="label l-display">Display Freezer</div>
+  <div class="badges left">
+    <div class="tb">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#22c7ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 12h24v20H4z"/><path d="M28 18h8l6 7v7H28z"/><circle cx="12" cy="35" r="4" fill="#0b2460"/><circle cx="34" cy="35" r="4" fill="#0b2460"/></svg>
+      FAST<br>DELIVERY</div>
+    <div class="tb">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#22c7ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M16 24.5l5.5 5.5L33 18.5"/></svg>
+      READY<br>TO USE</div>
+  </div>
+  <div class="badges right">
+    <div class="tb">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#22c7ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 23.5l5 5 9-10"/></svg>
+      WARRANTY<br>INCLUDED</div>
+    <div class="tb">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#22c7ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 6v36M10 14l28 20M38 14L10 34"/><path d="M19 7l5 4 5-4M19 41l5-4 5 4M7 19l5 1-2 5M41 19l-5 1 2 5"/></svg>
+      COMMERCIAL<br>GRADE</div>
+  </div>
+
 
   <div class="value">FULLY REFURBISHED<span class="sep">•</span>FULLY TESTED<span class="sep">•</span>WARRANTY AVAILABLE</div>
 

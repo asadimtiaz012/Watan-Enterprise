@@ -73,9 +73,10 @@
     font:700 23px/1.1 var(--font-body);color:var(--white);
   }
   /* product sizes (no distortion: width only, height auto) */
-  .img-3door{height:284px;width:auto}
-  .img-chest{width:290px;height:auto}
-  .img-display{width:286px;height:auto}
+  /* equal on-screen area for all three (no distortion: one dimension set, other auto) */
+  .img-3door{width:198px;height:auto}    /* 198×221 */
+  .img-chest{width:290px;height:auto}    /* 290×149 */
+  .img-display{width:270px;height:auto}  /* 270×161 */
 
   /* ===== Value + trust ===== */
   .value{
