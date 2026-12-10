@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Watan Enterprise – Freezer Stock Sale (1080×1080)</title>
+<style>
+  /* ===== Editable design tokens ===== */
+  :root{
+    --navy-900:#040d26;
+    --navy-800:#071740;
+    --navy-700:#0b2460;
+    --cyan:#22c7ff;
+    --cyan-soft:#7fdcff;
+    --white:#ffffff;
+    --wa-green:#25d366;
+    --wa-green-dark:#128c4a;
+    --font-display:"Inter Display","Inter","Helvetica Neue",Arial,sans-serif;
+    --font-body:"Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:var(--navy-900)}
+  .ad{
+    position:relative;width:1080px;height:1080px;overflow:hidden;
+    font-family:var(--font-body);color:var(--white);
+    background:
+      radial-gradient(ellipse 620px 420px at 50% 58%, rgba(40,110,220,.42) 0%, rgba(20,60,150,.18) 45%, transparent 75%),
+      radial-gradient(ellipse 900px 520px at 50% 0%, rgba(34,120,230,.28), transparent 70%),
+      linear-gradient(180deg, var(--navy-700) 0%, var(--navy-800) 48%, var(--navy-900) 100%);
+  }
+  /* restrained geometric accents */
+  .geo{position:absolute;inset:0;pointer-events:none}
+  /* floor plane */
+  .floor{
+    position:absolute;left:0;right:0;top:770px;height:150px;
+    background:radial-gradient(ellipse 560px 70px at 50% 72px, rgba(120,190,255,.16), transparent 70%);
+  }
+
+  /* ===== Header ===== */
+  .logo{
+    position:absolute;left:44px;top:36px;width:112px;height:112px;
+    border-radius:50%;overflow:hidden;
+  }
+  .logo img{width:100%;height:100%;display:block;mix-blend-mode:screen} /* black logo ground blends into navy; artwork untouched */
+  .badge{
+    position:absolute;left:50%;top:322px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:10px;
+    padding:11px 20px 11px 16px;border-radius:999px;
+    border:1.5px solid rgba(34,199,255,.75);
+    background:rgba(34,199,255,.10);
+    font:800 17px/1 var(--font-body);letter-spacing:.12em;color:var(--white);
+  }
+  .badge .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 0 4px rgba(34,199,255,.25),0 0 12px rgba(34,199,255,.9)}
+
+  .headline{position:absolute;left:0;right:0;top:52px;text-align:center;font-family:var(--font-display)}
+  .headline .l1{font-weight:800;font-size:66px;line-height:1;letter-spacing:.16em;padding-left:.16em}
+  .headline .l2{
+    font-weight:900;font-size:128px;line-height:.95;letter-spacing:-.01em;margin-top:8px;
+    color:var(--cyan);
+    background:linear-gradient(180deg,#8ae6ff 0%,#22c7ff 55%,#0fa6ec 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 6px 18px rgba(0,140,255,.35));
+  }
+  .subhead{
+    position:absolute;left:0;right:0;top:264px;text-align:center;
+    font:600 29px/1 var(--font-body);letter-spacing:.06em;color:rgba(255,255,255,.92);
+  }
+  .subhead::before,.subhead::after{content:"";display:inline-block;width:46px;height:2px;
+    background:var(--cyan);vertical-align:middle;margin:0 18px;opacity:.8}
+
+  /* ===== Products (sizes keep realistic relative proportions) ===== */
+  .product{position:absolute}
+  .product img{display:block;width:100%;height:auto;position:relative;z-index:2}
+  .product .shadow{position:absolute;left:4%;right:4%;bottom:-10px;height:22px;z-index:1;
+    background:radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.75) 0%, rgba(0,0,0,.35) 45%, transparent 72%)}
+  .p-3door{left:349px;width:382px;top:388px;z-index:1}   /* 945×1053 → 382×426, base y≈814 */
+  .p-chest{left:30px;width:344px;bottom:242px;z-index:3}  /* 1385×713 → 344×177 */
+  .p-display{left:716px;width:330px;bottom:242px;z-index:3} /* 1363×811 → 330×196 */
+
+  .label{
+    position:absolute;top:852px;z-index:4;transform:translateX(-50%);
+    font:700 21px/1 var(--font-body);letter-spacing:.01em;white-space:nowrap;color:var(--white);
+  }
+  .label::before{content:"";display:block;width:28px;height:3px;border-radius:2px;background:var(--cyan);margin:0 auto 9px}
+  .label.l-chest{left:202px}
+  .label.l-3door{left:540px}
+  .label.l-display{left:881px}
+
+  /* ===== Value strip ===== */
+  .value{
+    position:absolute;left:0;right:0;top:908px;text-align:center;
+    font:700 22px/1 var(--font-body);letter-spacing:.09em;color:rgba(255,255,255,.9);
+  }
+  .value .sep{color:var(--cyan);margin:0 14px}
+
+  /* ===== CTA ===== */
+  .cta{
+    position:absolute;left:50%;top:950px;transform:translateX(-50%);
+    width:780px;height:78px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    background:linear-gradient(180deg,#34e07a 0%,var(--wa-green) 45%,#1db954 100%);
+    box-shadow:0 10px 28px rgba(37,211,102,.32), inset 0 1px 0 rgba(255,255,255,.35);
+    font:900 29px/1 var(--font-display);letter-spacing:.03em;color:#fff;
+    text-shadow:0 1px 2px rgba(0,60,20,.35);
+  }
+  .cta svg{width:42px;height:42px;flex:none}
+
+  .footer{
+    position:absolute;left:0;right:0;bottom:14px;text-align:center;
+    font:800 16px/1 var(--font-body);letter-spacing:.4em;padding-left:.4em;color:rgba(255,255,255,.7);
+  }
+</style>
+</head>
+<body>
+<div class="ad" id="ad">
+  <svg class="geo" width="1080" height="1080" viewBox="0 0 1080 1080" aria-hidden="true">
+    <defs>
+      <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#22c7ff" stop-opacity=".22"/><stop offset="1" stop-color="#22c7ff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fadeR" x1="1" x2="0"><stop offset="0" stop-color="#22c7ff" stop-opacity=".22"/><stop offset="1" stop-color="#22c7ff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <!-- corner diagonals -->
+    <g stroke="url(#fadeR)" stroke-width="1.5" fill="none">
+      <path d="M1080 330 L820 590"/><path d="M1080 380 L850 610"/><path d="M1080 430 L880 630"/>
+    </g>
+    <g stroke="url(#fadeL)" stroke-width="1.5" fill="none">
+      <path d="M0 330 L260 590"/><path d="M0 380 L230 610"/><path d="M0 430 L200 630"/>
+    </g>
+    <!-- horizon line behind products -->
+    <line x1="90" y1="814" x2="990" y2="814" stroke="#7fdcff" stroke-opacity=".18" stroke-width="1"/>
+  </svg>
+  <div class="floor"></div>
+
+  <div class="logo"><img src="assets/cutouts/watan-logo-emblem.png" alt="Watan Enterprise logo"></div>
+  <div class="badge"><span class="dot"></span>STOCK AVAILABLE NOW</div>
+
+  <div class="headline">
+    <div class="l1">FREEZER</div>
+    <div class="l2">STOCK SALE!</div>
+  </div>
+  <div class="subhead">QUALITY 2ND HAND COMMERCIAL FREEZERS</div>
+
+  <div class="product p-3door"><img src="assets/cutouts/3-door-display-freezer.png" alt="3 Door Display Freezer"><div class="shadow"></div></div>
+  <div class="product p-chest"><img src="assets/cutouts/chest-freezer.png" alt="Chest Freezer"><div class="shadow"></div></div>
+  <div class="product p-display"><img src="assets/cutouts/display-freezer.png" alt="Display Freezer"><div class="shadow"></div></div>
+
+  <div class="label l-chest">Chest Freezer</div>
+  <div class="label l-3door">3 Door Display Freezer</div>
+  <div class="label l-display">Display Freezer</div>
+
+  <div class="value">FULLY REFURBISHED<span class="sep">•</span>FULLY TESTED<span class="sep">•</span>WARRANTY AVAILABLE</div>
+
+  <div class="cta">
+    <!-- simple chat-bubble + handset glyph -->
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 4C13 4 4 12.6 4 23.2c0 3.7 1.1 7.2 3.1 10.1L4.5 43.5l10.6-2.7c2.7 1.4 5.7 2.2 8.9 2.2 11 0 20-8.6 20-19.2S35 4 24 4z" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round"/>
+      <path d="M17.6 14.6c.5 0 1 0 1.3.8l1.9 4.4c.2.4.1.9-.2 1.3l-1.5 1.8c-.3.3-.3.8-.1 1.2 1.6 2.8 3.9 4.9 6.8 6.3.4.2.9.1 1.2-.2l1.7-2c.3-.4.8-.5 1.3-.3l4.3 2c.5.2.7.7.7 1.1-.1 1.3-.6 2.6-1.6 3.4-1.4 1.2-3.4 1.4-5.5.7-5.3-1.7-9.6-5.5-12-10.5-1-2.1-1.2-4.4-.1-6 .6-1.1 1.3-1.7 2.1-1.9z" fill="#fff"/>
+    </svg>
+    WHATSAPP US FOR PRICES &amp; DETAILS
+  </div>
+
+  <div class="footer">WATAN ENTERPRISE</div>
+</div>
+</body>
+</html>
